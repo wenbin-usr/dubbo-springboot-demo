@@ -40,6 +40,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.modelcontextprotocol.spec.McpError;
 import io.modelcontextprotocol.spec.McpSchema;
@@ -65,6 +66,12 @@ public class DubboMcpStreamableTransportProvider implements McpStreamableServerT
 
     private final ObjectMapper objectMapper;
 
+    // Newer MCP clients (e.g. Inspector 2.13.0 / protocol 2025-11-25) send extra
+    // capability fields (elicitation.form/url, tasks, extensions, ...) that the
+    // MCP SDK 0.11.2 bundled in Dubbo 3.3.7 cannot deserialize. Use a lenient
+    // copy that ignores unknown properties when binding InitializeRequest.
+    private final ObjectMapper lenientObjectMapper;
+
     public static final String SESSION_ID_HEADER = "mcp-session-id";
 
     private static final String LAST_EVENT_ID_HEADER = "Last-Event-ID";
@@ -89,6 +96,8 @@ public class DubboMcpStreamableTransportProvider implements McpStreamableServerT
         }
         sessions = new ExpiringMap<>(expireSeconds, 30);
         this.objectMapper = objectMapper;
+        this.lenientObjectMapper = objectMapper.copy()
+                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         sessions.getExpireThread().startExpiryIfNotStarted();
     }
 
@@ -105,7 +114,9 @@ public class DubboMcpStreamableTransportProvider implements McpStreamableServerT
         return List.of(
                 io.modelcontextprotocol.spec.ProtocolVersions.MCP_2024_11_05,
                 io.modelcontextprotocol.spec.ProtocolVersions.MCP_2025_03_26,
-                io.modelcontextprotocol.spec.ProtocolVersions.MCP_2025_06_18);
+                io.modelcontextprotocol.spec.ProtocolVersions.MCP_2025_06_18,
+                // Inspector 2.13.0 and other 2025-11 clients negotiate this version.
+                "2025-11-25");
     }
 
     @Override
@@ -329,7 +340,7 @@ public class DubboMcpStreamableTransportProvider implements McpStreamableServerT
                 }
 
                 // Create new session
-                McpSchema.InitializeRequest initializeRequest = objectMapper.convertValue(
+                McpSchema.InitializeRequest initializeRequest = lenientObjectMapper.convertValue(
                         ((McpSchema.JSONRPCRequest) message).params(), new TypeReference<>() {});
 
                 McpStreamableServerSession.McpStreamableServerSessionInit init =
