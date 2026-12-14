@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: mcp-demo
+  # MCP 端点挂在 Dubbo Triple 的 50055 上，无需 Spring MVC 的 HTTP 端口（8080）
+  main:
+    web-application-type: none
+
+dubbo:
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+    # 只走接口级注册，避免应用级服务发现加载 MetadataServiceV2
+    # （Dubbo 3.3.7 的 MetadataRequest 类有 protobuf bridge 方法缺陷，会抛 VerifyError）
+    register-mode: interface
+  # 注册中心：参照 order-service
+  registry:
+    address: nacos://118.145.97.186:8848
+  # Nacos 作注册中心时 Dubbo 默认还会连同一地址当配置中心，按需显式关闭
+  #    use-as-config-center: false
+  #    use-as-metadata-center: false
+  protocol:
+    name: tri
+    port: 50055
+    triple:
+      verbose: true
+      rest:
+        openapi:
+          enabled: true
+        mcp:
+          enabled: true
+          protocol: streamable
+          # 可选：独立端口（不配则复用 tri 的 50055）
+          # port: 50056
+          # 可选：session 超时（秒），默认 60
+          # session-timeout: 60
+          path:
+            message: /mcp/streamable/message
+            sse: /mcp/sse

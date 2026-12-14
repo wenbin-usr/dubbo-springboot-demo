@@ -1,0 +1,12 @@
+injvm://127.0.0.1/edu.whpu.service.ProductService?anyhost=true&application=product-service
+&background=false&bind.ip=192.168.1.2&bind.port=20880&deprecated=false&dubbo=2.0.2&dynamic=true
+&executor-management-mode=isolation&exporter.listener=injvm&file-cache=true&generic=false
+&interface=edu.whpu.service.ProductService&ipv6=240e:3b7:3220:6050:4928:cf1b:f8c4:32a7&methods=getById,getList,saveProduct
+&pid=23752&prefer.serialization=fastjson2,hessian2&qos.enable=true&release=3.2.0&side=provider&timestamp=1715431664667
+
+service-discovery-registry://localhost:8848/org.apache.dubbo.registry.RegistryService?application=product-service&dubbo=2.0.2
+&executor-management-mode=isolation&file-cache=true&pid=23752&qos.enable=true&registry=nacos&release=3.2.0&timestamp=1715431664520
+
+registry://localhost:8848/org.apache.dubbo.registry.RegistryService?application=product-service&dubbo=2.0.2
+&executor-management-mode=isolation&file-cache=true&pid=24065&qos.enable=true&registry=nacos&release=3.2.0&timestamp=1715434081101
+

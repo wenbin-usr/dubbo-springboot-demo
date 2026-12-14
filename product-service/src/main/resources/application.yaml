@@ -1,0 +1,19 @@
+dubbo:
+  application:
+    name: product-service
+#  config-center:   # 可选；不配则不会连 Nacos 配置中心
+#    address: nacos://127.0.0.1:8848
+  registry:
+    address: nacos://118.145.97.186:8848
+    # Nacos 作注册中心时，Dubbo 默认还会连同一地址当「配置中心」，需显式关闭才不再连 Config
+#    use-as-config-center: false
+#    use-as-metadata-center: false
+#      address: zookeeper://47.106.155.227:2181
+  protocol:
+    port: 20880
+    name: dubbo
+  provider:
+    accesslog: true
+
+server:
+  port: 8080

@@ -1,0 +1,11 @@
+dubbo:
+  application:
+    name: product-service
+  registry:
+    address: nacos://localhost:8848
+  #    address: zookeeper://47.106.155.227:2181
+  protocol:
+    port: 20081
+
+server:
+  port: 8081

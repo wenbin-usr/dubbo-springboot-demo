@@ -1,0 +1,27 @@
+package edu.whpu;
+
+//import edu.whpu.service.ProductService;
+import org.apache.dubbo.config.annotation.DubboReference;
+import org.apache.dubbo.config.spring.ReferenceBean;
+import org.apache.dubbo.config.spring.context.annotation.EnableDubbo;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+/**
+ * @author bin_wen
+ * @date 2024/1/7 00:13
+ */
+@SpringBootApplication
+@EnableDubbo
+public class OrderServiceApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(OrderServiceApplication.class);
+    }
+
+//    @Bean
+//    @DubboReference(version = "1.0")
+//    public ReferenceBean<ProductService> productService() {
+//        return new ReferenceBean<>();
+//    }
+}

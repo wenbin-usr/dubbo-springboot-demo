@@ -1,0 +1,18 @@
+dubbo:
+  application:
+    name: order-service
+  registry:
+#    address: zookeeper://47.106.155.227:2181
+    address: nacos://118.145.97.186:8848
+  consumer:
+    timeout: 90000
+    check: false
+  protocol:
+    port: 20881
+    name: dubbo
+
+
+server:
+  port: 7070
+
+debug: true
