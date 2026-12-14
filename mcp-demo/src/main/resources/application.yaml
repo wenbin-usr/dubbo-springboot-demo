@@ -1,9 +1,12 @@
 spring:
   application:
     name: mcp-demo
-  # MCP 端点挂在 Dubbo Triple 的 50055 上，无需 Spring MVC 的 HTTP 端口（8080）
+  # 同时启动 Spring MVC 的 Tomcat（8080）。MCP 端点仍挂在 Dubbo Triple 的 50055，
+  # 两者是独立的 HTTP 容器/端口，互不冲突。
   main:
-    web-application-type: none
+    web-application-type: servlet
+server:
+  port: 8080
 
 dubbo:
   application:
