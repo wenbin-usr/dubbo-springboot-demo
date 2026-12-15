@@ -10,8 +10,8 @@ dubbo:
 #    use-as-metadata-center: false
 #      address: zookeeper://47.106.155.227:2181
   protocol:
-    port: 20880
-    name: dubbo
+    port: 50051
+    name: tri
   provider:
     accesslog: true
 
