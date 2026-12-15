@@ -12,7 +12,6 @@
     <module>order-service</module>
       <module>product-service01</module>
     <module>order-servie-generic</module>
-    <module>mcp-demo</module>
   </modules>
 
   <parent>
