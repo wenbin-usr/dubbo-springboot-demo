@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package edu.whpu.service;
+
+import "TripleWrapper.proto";
+
+// 仅用于 Wireshark gRPC 解析：把 /edu.whpu.service.ProductService/<method>
+// 的请求/响应关联到 org.apache.dubbo.triple 的包装消息，从而显示字段名。
+// 线上真实编码以 TripleWrapper.proto 为准，此文件不参与编译。
+service ProductService {
+  rpc saveProduct (org.apache.dubbo.triple.TripleRequestWrapper) returns (org.apache.dubbo.triple.TripleResponseWrapper);
+  rpc getById (org.apache.dubbo.triple.TripleRequestWrapper) returns (org.apache.dubbo.triple.TripleResponseWrapper);
+  rpc getList (org.apache.dubbo.triple.TripleRequestWrapper) returns (org.apache.dubbo.triple.TripleResponseWrapper);
+}

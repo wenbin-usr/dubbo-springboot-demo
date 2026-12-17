@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package org.apache.dubbo.triple;
+
+option java_package = "org.apache.dubbo.triple";
+option java_outer_classname = "TripleWrapper";
+option java_multiple_files = false;
+
+// Dubbo Triple 对非 protobuf 接口（普通 Java 接口）的请求包装。
+// gRPC 帧体（去掉 5 字节长度前缀后的 109 字节）即此消息的 protobuf 编码。
+message TripleRequestWrapper {
+  // 参数序列化方式，例如 "fastjson2"、"hessian2"
+  string serializeType = 1;
+  // 按参数顺序存放的序列化后的参数字节
+  repeated bytes args = 2;
+  // 各参数的完整类型名，例如 "edu.whpu.entity.Product"
+  repeated string argTypes = 3;
+}
+
+// 响应包装。
+message TripleResponseWrapper {
+  string serializeType = 1;
+  // 序列化后的返回值（或无返回值时的空）
+  bytes data = 2;
+  // 返回值类型名
+  string type = 3;
+}
+
+// 异常包装（trailers 中 grpc-status-details-bin 的内容）。
+message TripleExceptionWrapper {
+  string language = 1;
+  string serialization = 2;
+  string className = 3;
+  bytes data = 4;
+}
